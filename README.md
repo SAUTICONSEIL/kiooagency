@@ -3,7 +3,7 @@
 Voir le site en local : `open index.html`
 
 Mettre en ligne une mise à jour : `./deploy.sh`
-Le site se met à jour tout seul sur https://sekou2206.github.io/kioo/ environ une minute après.
+Le site se met à jour tout seul sur https://sauticonseil.github.io/kiooagency/ environ une minute après.
 
 Où modifier :
 * Équipe : liste TM dans index.html
