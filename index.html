@@ -355,6 +355,35 @@ a:hover .circ,button:hover .circ{transform:rotate(-45deg)}
 .mvg figure:hover img{transform:scale(1.05)}
 .mvg figcaption{position:absolute;left:12px;bottom:12px;padding:8px 14px;border-radius:999px;background:rgba(20,20,22,.7);backdrop-filter:blur(8px);color:#fff;font-size:13px}
 @media(max-width:860px){.mv{grid-template-columns:1fr}.mvg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.az{position:relative;border-radius:var(--r);overflow:hidden;background:radial-gradient(90% 80% at 80% 30%,#1d3fae 0%,#0e1a4a 45%,#0a0f22 100%);color:#fff;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(20px,3vw,40px);padding:clamp(24px,4vw,56px);isolation:isolate}
+.az::after{content:"";position:absolute;inset:-40%;z-index:-1;background:conic-gradient(from 0deg,transparent,rgba(43,180,242,.18),transparent 30%,rgba(10,53,214,.25),transparent 60%);animation:azspin 18s linear infinite}
+@keyframes azspin{to{transform:rotate(360deg)}}
+.az .lg{width:min(220px,60%);height:auto}
+.az h3{font-size:clamp(30px,3.6vw,52px);font-weight:600;letter-spacing:-.05em;line-height:1;margin-top:26px}
+.az h3 em{font-style:normal;color:#7da2ff}
+.az p{color:rgba(255,255,255,.75);margin-top:16px;max-width:42ch}
+.az .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.az .chips span{padding:9px 16px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);font-size:13.5px}
+.az .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.az .btn{background:#fff;color:#0e1326}.az .btn .ar{background:#2563eb;color:#fff}
+.az .btn.o{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.3)}.az .btn.o .ar{background:#fff;color:#0e1326}
+.az .st{position:relative;min-height:clamp(300px,34vw,470px)}
+.az .lap{position:absolute;left:0;right:8%;top:6%;aspect-ratio:16/10;border-radius:18px;background:#0b1024;border:1px solid rgba(255,255,255,.14);box-shadow:0 40px 90px rgba(0,0,0,.5);overflow:hidden;transform:perspective(1400px) rotateY(-8deg) rotateX(4deg);animation:azfloat 7s ease-in-out infinite}
+.az .ph{position:absolute;right:0;bottom:0;width:26%;aspect-ratio:780/1688;border-radius:26px;background:#0b1024;border:5px solid #1c2340;box-shadow:0 30px 70px rgba(0,0,0,.55);overflow:hidden;animation:azfloat 6s ease-in-out -2s infinite}
+@keyframes azfloat{0%,100%{translate:0 0}50%{translate:0 -10px}}
+.az .scr{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;opacity:0;transform:scale(1.04);transition:opacity .7s,transform 1.4s cubic-bezier(.2,.8,.2,1)}
+.az .scr.on{opacity:1;transform:scale(1)}
+.az .lap .fb,.az .ph .fb{position:absolute;inset:0;background:url(img/prism.jpg) center/cover;opacity:.6}
+.az .cap{position:absolute;left:4%;bottom:2%;padding:14px 18px;border-radius:18px;background:rgba(10,15,34,.75);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.12);max-width:62%}
+.az .cap small{color:#7da2ff;font-weight:600;letter-spacing:.08em}
+.az .cap b{display:block;font-weight:500;font-size:clamp(15px,1.4vw,19px);margin-top:4px}
+.az .bars{display:flex;gap:6px;margin-top:10px}
+.az .bars i{flex:1;height:3px;border-radius:9px;background:rgba(255,255,255,.18);overflow:hidden}
+.az .bars i b{display:block;height:100%;width:0;background:#7da2ff}
+.az .bars i.on b{animation:azbar 3.4s linear forwards}.az .bars i.done b{width:100%}
+@keyframes azbar{to{width:100%}}
+@media(max-width:860px){.az{grid-template-columns:1fr}.az .st{min-height:300px}}
+@media (prefers-reduced-motion:reduce){.az::after,.az .lap,.az .ph{animation:none}}
 @media(max-width:860px){.pp,.doy{grid-template-columns:1fr}}
 </style>
 <div class="wrap">
@@ -378,7 +407,20 @@ a:hover .circ,button:hover .circ{transform:rotate(-45deg)}
   </div>
 
   <div class="mh"><div><span class="eyebrow"><i></i>Application</span><h2 class="big" style="margin-top:12px">Anza.</h2><p>L'application des entrepreneurs, conçue par l'équipe.</p></div></div>
-  <a class="an rv" href="https://www.anza.website/" target="_blank" rel="noopener"><img src="img/prism.jpg" alt=""><div class="in"><div><img src="img/anza-logo.png" alt="Anza"><p>L'application des entrepreneurs, conçue par l'équipe.</p></div><span class="circ"><svg><use href="#arw"/></svg></span></div></a>
+  <div class="az rv" id="az">
+    <div>
+      <img class="lg" src="img/anza-logo.png" alt="Anza">
+      <h3>Plus de clients, <em>sans courir après.</em></h3>
+      <p>L'application des entrepreneurs, conçue par l'équipe KIOO. Un vrai CRM, les relances, les devis, les contenus et Nia, votre brand manager, au même endroit.</p>
+      <div class="chips"><span>CRM</span><span>Relances</span><span>Devis</span><span>Contenus</span><span>Nia</span></div>
+      <div class="acts"><a class="btn" href="https://www.anza.website/#demo" target="_blank" rel="noopener">Voir la démo<span class="ar"><svg><use href="#arw"/></svg></span></a><a class="btn o" href="https://www.anza.website/" target="_blank" rel="noopener">anza.website<span class="ar"><svg><use href="#arw"/></svg></span></a></div>
+    </div>
+    <div class="st" aria-hidden="true">
+      <div class="lap"><div class="fb"></div><img class="scr on" src="https://www.anza.website/l-accueil.webp" alt="" loading="lazy" onerror="this.remove()"><img class="scr" src="https://www.anza.website/l-stories.webp" alt="" loading="lazy" onerror="this.remove()"><img class="scr" src="https://www.anza.website/l-crm.webp" alt="" loading="lazy" onerror="this.remove()"><img class="scr" src="https://www.anza.website/l-nia.webp" alt="" loading="lazy" onerror="this.remove()"><img class="scr" src="https://www.anza.website/l-devis.webp" alt="" loading="lazy" onerror="this.remove()"></div>
+      <div class="ph"><div class="fb"></div><img class="scr on" src="https://www.anza.website/d-accueil.webp" alt="" loading="lazy" onerror="this.remove()"><img class="scr" src="https://www.anza.website/d-stories.webp" alt="" loading="lazy" onerror="this.remove()"><img class="scr" src="https://www.anza.website/d-crm.webp" alt="" loading="lazy" onerror="this.remove()"><img class="scr" src="https://www.anza.website/d-nia.webp" alt="" loading="lazy" onerror="this.remove()"><img class="scr" src="https://www.anza.website/d-devis.webp" alt="" loading="lazy" onerror="this.remove()"></div>
+      <div class="cap"><small id="azn">01</small><b id="azt">Votre journée est prête</b><div class="bars"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div></div>
+    </div>
+  </div>
 
   <div class="mh"><div><span class="eyebrow"><i></i>Studio partenaire</span><h2 class="big" style="margin-top:12px">MV Studio.</h2><p>Nous avons accès à MV Studio, un lieu de production de 163 m² à Coignières dans les Yvelines. Vos shootings, tournages, podcasts et émissions se font dans un espace pro, et KIOO s'occupe du reste : direction artistique, contenus et diffusion.</p></div></div>
   <div class="mv rv">
@@ -575,20 +617,24 @@ const views=['accueil','services','confiance','media','equipe','contact'];
 const route=()=>{if(cv.classList.contains('on')){cv.classList.remove('on');document.body.style.overflow=''}let h=location.hash.slice(1)||'accueil';if(!views.includes(h))h='accueil';document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.dataset.view===h));document.querySelectorAll('.links a').forEach(a=>a.classList.toggle('on',a.dataset.v===h));$('#links').classList.remove('open');$('#burger').setAttribute('aria-expanded','false');window.scrollTo({top:0,behavior:'instant'});sky.run=h==='accueil';
 if(h==='services'&&want){document.querySelectorAll('#svcList .it').forEach(it=>openIt(it,it.querySelector('h3').textContent===want));const t=[...document.querySelectorAll('#svcList .it')].find(it=>it.classList.contains('open'));if(t)setTimeout(()=>t.scrollIntoView({behavior:'smooth',block:'start'}),300)}want=null;reveal()};
 $('#burger').addEventListener('click',()=>{const o=$('#links').classList.toggle('open');$('#burger').setAttribute('aria-expanded',o)});
+const W3K='';
 $('#form').addEventListener('submit',async e=>{e.preventDefault();const fm=e.target,f=new FormData(fm);if(f.get('_honey'))return;
 const s=f.getAll('svc'),nom=(f.get('nom')||'').trim(),ct=(f.get('contact')||'').trim(),msg=(f.get('msg')||'').trim();
 if(!ct){fm.contact.focus();fm.contact.placeholder='Indiquez un email ou un numéro WhatsApp';return}
 const txt=`Bonjour KIOO,\n\nNom ou marque : ${nom}\nContact : ${ct}\nServices : ${s.length?s.join(', '):'à définir ensemble'}\n\n${msg}`;
 $('#recap').textContent=txt;$('#mailBtn').href='mailto:contact@kiooagency.com?subject='+encodeURIComponent('Demande de projet'+(nom?' : '+nom:''))+'&body='+encodeURIComponent(txt);
-const b=$('#send'),lb=b.firstChild,old=lb.textContent;lb.textContent='Envoi en cours';b.disabled=true;let ok=false;
-const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),8000);
-try{const r=await fetch('https://formsubmit.co/ajax/contact@kiooagency.com',{signal:ac.signal,method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({'Nom ou marque':nom,'Contact':ct,'Services':s.length?s.join(', '):'à définir ensemble','Projet':msg,_subject:'Nouvelle demande KIOO'+(nom?' : '+nom:''),_replyto:ct.includes('@')?ct:undefined,_template:'table',_captcha:'false'})});const j=await r.json();ok=r.ok&&String(j.success)==='true'}catch(err){ok=false}
-clearTimeout(tm);
-lb.textContent=old;b.disabled=false;
+const b=$('#send'),lb=b.firstChild,old=lb.textContent;let ok=false;
+if(W3K){lb.textContent='Envoi en cours';b.disabled=true;const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),10000);
+try{const r=await fetch('https://api.web3forms.com/submit',{signal:ac.signal,method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({access_key:W3K,subject:'Nouvelle demande KIOO'+(nom?' : '+nom:''),from_name:'Site KIOO',replyto:ct.includes('@')?ct:undefined,'Nom ou marque':nom,'Contact':ct,'Services':s.length?s.join(', '):'à définir ensemble','Projet':msg,botcheck:''})});const j=await r.json();ok=r.ok&&j.success===true}catch(err){ok=false}
+clearTimeout(tm);lb.textContent=old;b.disabled=false}
 if(ok){$('#doneT').textContent='Merci, votre demande est bien envoyée. On revient vers vous sous 48 heures.';$('#mailBtn').style.display='none';fm.reset()}
-else{$('#doneT').textContent="L'envoi automatique n'a pas abouti. Envoyez nous ce message par mail à contact@kiooagency.com :";$('#mailBtn').style.display=''}
+else{$('#doneT').textContent='Dernière étape : envoyez ce message à contact@kiooagency.com avec le bouton ci dessous.';$('#mailBtn').style.display=''}
 $('#done').classList.add('on')});
 $('#copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('#recap').textContent);$('#copy').firstChild.textContent='Message copié'}catch(err){$('#copy').firstChild.textContent='Sélectionnez le texte'}});
+(()=>{const T=['Votre journée est prête', 'Des contenus à votre image', 'Un vrai CRM, sans effort', 'Nia apprend votre activité', 'Devis et acompte'];const r=document.getElementById('az');if(!r)return;let i=0;const bars=[...r.querySelectorAll('.bars i')];
+const go=k=>{i=k;r.querySelectorAll('.lap .scr').forEach((e,j)=>e.classList.toggle('on',j===i));r.querySelectorAll('.ph .scr').forEach((e,j)=>e.classList.toggle('on',j===i));
+bars.forEach((b,j)=>{b.classList.remove('on');b.classList.toggle('done',j<i)});void bars[i].offsetWidth;bars[i].classList.add('on');document.getElementById('azn').textContent=String(i+1).padStart(2,'0');document.getElementById('azt').textContent=T[i]};
+go(0);setInterval(()=>{if(!document.hidden&&r.offsetParent!==null)go((i+1)%T.length)},3400)})();
 $('#yr').textContent=new Date().getFullYear();
 if(/claude|anthropic/.test(location.hostname)){const f=document.querySelector('.pv iframe');if(f)f.remove()}
 
