@@ -306,7 +306,7 @@ a:hover .circ,button:hover .circ{transform:rotate(-45deg)}
 </section>
 
 <section class="view" data-view="media">
-<div class="wrap"><div class="ph1"><svg class="caps" viewBox="0 0 72 150" aria-hidden="true"><use href="#cap"/></svg><h1 class="big">Voix, marques<br>et projets.</h1><p>Le podcast, les marques et les solutions portées par l'équipe.</p></div></div>
+<div class="wrap"><div class="ph1"><svg class="caps" viewBox="0 0 72 150" aria-hidden="true"><use href="#cap"/></svg><h1 class="big">Voix, marques<br>et projets.</h1><p>Le podcast, les marques, le studio et les solutions portées par l'équipe.</p></div></div>
 <style>
 .mh{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;padding:clamp(60px,7vw,100px) 0 24px}
 .mh h2{font-size:clamp(32px,4.4vw,62px)}
@@ -339,6 +339,22 @@ a:hover .circ,button:hover .circ{transform:rotate(-45deg)}
 .an .in img{width:min(320px,70%);height:auto;object-fit:contain}
 .an p{color:rgba(255,255,255,.8);margin-top:14px}
 .an .circ{background:#fff;color:#0e1326}
+.mv{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.65fr);gap:14px}
+.mv .vid{position:relative;border-radius:var(--r);overflow:hidden;background:#0b0b0d;min-height:clamp(320px,38vw,520px)}
+.mv .vid video,.mv .vid>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.mv .vid .cap{position:absolute;left:0;right:0;bottom:0;padding:clamp(20px,3vw,36px);background:linear-gradient(0deg,rgba(0,0,0,.75),transparent);color:#fff;display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+.mv .vid .cap b{display:block;font-size:clamp(22px,2.4vw,32px);font-weight:500;letter-spacing:-.03em}
+.mv .vid .cap span{color:rgba(255,255,255,.75);font-size:14px}
+.mv .side{display:grid;gap:10px;align-content:start}
+.mv .facts{border-radius:var(--r);background:var(--card);border:1px solid var(--line);padding:24px;display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.mv .facts b{display:block;font-size:30px;font-weight:500;letter-spacing:-.04em}
+.mv .facts span{color:var(--mute);font-size:13.5px}
+.mvg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:14px}
+.mvg figure{margin:0;position:relative;border-radius:28px;overflow:hidden;aspect-ratio:4/5;background:#0b0b0d}
+.mvg img{width:100%;height:100%;object-fit:cover;transition:transform .8s}
+.mvg figure:hover img{transform:scale(1.05)}
+.mvg figcaption{position:absolute;left:12px;bottom:12px;padding:8px 14px;border-radius:999px;background:rgba(20,20,22,.7);backdrop-filter:blur(8px);color:#fff;font-size:13px}
+@media(max-width:860px){.mv{grid-template-columns:1fr}.mvg{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:860px){.pp,.doy{grid-template-columns:1fr}}
 </style>
 <div class="wrap">
@@ -363,6 +379,21 @@ a:hover .circ,button:hover .circ{transform:rotate(-45deg)}
 
   <div class="mh"><div><span class="eyebrow"><i></i>Application</span><h2 class="big" style="margin-top:12px">Anza.</h2><p>L'application des entrepreneurs, conçue par l'équipe.</p></div></div>
   <a class="an rv" href="https://www.anza.website/" target="_blank" rel="noopener"><img src="img/prism.jpg" alt=""><div class="in"><div><img src="img/anza-logo.png" alt="Anza"><p>L'application des entrepreneurs, conçue par l'équipe.</p></div><span class="circ"><svg><use href="#arw"/></svg></span></div></a>
+
+  <div class="mh"><div><span class="eyebrow"><i></i>Studio partenaire</span><h2 class="big" style="margin-top:12px">MV Studio.</h2><p>Nous avons accès à MV Studio, un lieu de production de 163 m² à Coignières dans les Yvelines. Vos shootings, tournages, podcasts et émissions se font dans un espace pro, et KIOO s'occupe du reste : direction artistique, contenus et diffusion.</p></div></div>
+  <div class="mv rv">
+    <div class="vid">
+      <img src="img/il-studio-large.jpg" alt="">
+      <video src="https://dc.bodymind.zone/mvstudio.mp4" poster="img/il-studio-large.jpg" autoplay muted loop playsinline preload="metadata" onerror="this.remove()"></video>
+      <div class="cap"><div><b>Le plateau en images.</b><span>Cyclorama, studio podcast et régie 4K</span></div><a class="btn lt" href="#contact" data-pick="Studio photo, vidéo et podcast">Réserver avec KIOO<span class="ar"><svg><use href="#arw"/></svg></span></a></div>
+    </div>
+    <div class="side">
+      <div class="facts"><div><b>163 m²</b><span>Plateaux et loges</span></div><div><b>8 m</b><span>Cyclorama blanc deux faces</span></div><div><b>4 micros</b><span>Studio podcast Shure</span></div><div><b>4K</b><span>Régie multicaméra</span></div></div>
+      <a class="lk" href="https://mvstudioparis.fr/" target="_blank" rel="noopener"><div><b>Site MV Studio</b><span>mvstudioparis.fr</span></div><span class="circ"><svg><use href="#arw"/></svg></span></a>
+      <a class="lk" href="https://www.instagram.com/mvstudio_paris/" target="_blank" rel="noopener"><div><b>Instagram</b><span>@mvstudio_paris</span></div><span class="circ"><svg><use href="#arw"/></svg></span></a>
+    </div>
+  </div>
+  <div class="mvg rv"><figure><img src="https://mvstudioparis.fr/bargozaries/media_1794919512547_0a5d072dfd36281a67bebc65.jpg" alt="Cyclorama, MV Studio" loading="lazy" onerror="this.onerror=null;this.src='img/il-studio-carte.jpg'"><figcaption>Cyclorama</figcaption></figure><figure><img src="https://mvstudioparis.fr/bargozaries/media_1794919450212_aa1a6f9ee3d450310b377cd8.jpg" alt="Studio podcast, MV Studio" loading="lazy" onerror="this.onerror=null;this.src='img/il-studio-carte.jpg'"><figcaption>Studio podcast</figcaption></figure><figure><img src="https://mvstudioparis.fr/bargozaries/media_1794919294921_ad77ba628c8d72f9ed6f1882.jpg" alt="Plateau multicaméra, MV Studio" loading="lazy" onerror="this.onerror=null;this.src='img/il-studio-carte.jpg'"><figcaption>Plateau multicaméra</figcaption></figure><figure><img src="https://mvstudioparis.fr/bargozaries/media_1794919629789_079b255132964ef9f2bd710f.jpg" alt="Live et streaming, MV Studio" loading="lazy" onerror="this.onerror=null;this.src='img/il-studio-carte.jpg'"><figcaption>Live et streaming</figcaption></figure></div>
   <div style="height:90px"></div>
 </div>
 </section>
