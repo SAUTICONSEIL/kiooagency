@@ -402,10 +402,12 @@ form .btn{justify-self:start}
     <div class="full" style="font-size:13.5px;color:var(--mute)">Ce dont vous avez besoin</div>
     <div class="pk full" id="pk"></div>
     <label class="full">Votre projet<textarea name="msg" placeholder="Votre activité, vos objectifs, vos délais"></textarea></label>
-    <button class="btn" type="submit">Préparer ma demande<span class="ar"><svg><use href="#arw"/></svg></span></button>
-    <div class="done full" id="done" role="status"><b>Votre demande est prête.</b><pre id="recap"></pre><button class="btn" type="button" id="copy" style="height:46px">Copier le message<span class="ar" style="width:32px;height:32px"><svg><use href="#arw"/></svg></span></button></div>
+    <button class="btn" type="submit" id="send">Envoyer ma demande<span class="ar"><svg><use href="#arw"/></svg></span></button>
+    <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;opacity:0;height:0;width:0">
+    <div class="done full" id="done" role="status"><b id="doneT">Votre demande est prête.</b><pre id="recap"></pre><div style="display:flex;flex-wrap:wrap;gap:10px"><a class="btn" id="mailBtn" href="mailto:contact@kiooagency.com" style="height:46px">Envoyer par mail<span class="ar" style="width:32px;height:32px"><svg><use href="#arw"/></svg></span></a><button class="btn" type="button" id="copy" style="height:46px">Copier le message<span class="ar" style="width:32px;height:32px"><svg><use href="#arw"/></svg></span></button></div></div>
   </form>
   <div class="side">
+    <a class="lk" href="mailto:contact@kiooagency.com"><div><b>Écrivez nous</b><span>contact@kiooagency.com</span></div><span class="circ"><svg><use href="#arw"/></svg></span></a>
     <a class="lk" href="https://www.instagram.com/doy.officiel/" target="_blank" rel="noopener"><div><b>DOY</b><span>@doy.officiel</span></div><span class="circ"><svg><use href="#arw"/></svg></span></a>
     <a class="lk" href="https://mvstudioparis.fr/" target="_blank" rel="noopener"><div><b>MV Studio, notre studio partenaire</b><span>Coignières (78) · @mvstudio_paris</span></div><span class="circ"><svg><use href="#arw"/></svg></span></a>
     <a class="lk" href="https://www.youtube.com/@PUMP.m%C3%A9dia" target="_blank" rel="noopener"><div><b>Pump média</b><span>YouTube</span></div><span class="circ"><svg><use href="#arw"/></svg></span></a>
@@ -430,7 +432,7 @@ form .btn{justify-self:start}
 <footer class="foot"><div class="wrap"><div class="in">
   <div><div class="lockup"><svg aria-hidden="true"><use href="#cap"/></svg>KIOO</div><p>On ne crée pas votre image. On la révèle.</p></div>
   <nav aria-label="Pages"><a href="#accueil">Accueil</a><a href="#services">Services</a><a href="#confiance">Références</a><a href="#media">Média</a><a href="#equipe">Équipe</a><a href="#contact">Contact</a></nav>
-  <nav aria-label="Réseaux"><a href="https://www.instagram.com/doy.officiel/" target="_blank" rel="noopener">DOY</a><a href="https://www.instagram.com/pumppodcast_/" target="_blank" rel="noopener">Pump média</a><a href="https://www.anza.website/" target="_blank" rel="noopener">Anza</a><a href="https://scproject.tech/" target="_blank" rel="noopener">SC Project</a></nav>
+  <nav aria-label="Réseaux"><a href="mailto:contact@kiooagency.com">contact@kiooagency.com</a><a href="https://www.instagram.com/doy.officiel/" target="_blank" rel="noopener">DOY</a><a href="https://www.instagram.com/pumppodcast_/" target="_blank" rel="noopener">Pump média</a><a href="https://www.anza.website/" target="_blank" rel="noopener">Anza</a><a href="https://scproject.tech/" target="_blank" rel="noopener">SC Project</a></nav>
   <small>KIOO, agence créative. Kioo signifie miroir en swahili. © <span id="yr"></span></small>
 </div></div></footer>
 
@@ -542,7 +544,17 @@ const views=['accueil','services','confiance','media','equipe','contact'];
 const route=()=>{if(cv.classList.contains('on')){cv.classList.remove('on');document.body.style.overflow=''}let h=location.hash.slice(1)||'accueil';if(!views.includes(h))h='accueil';document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.dataset.view===h));document.querySelectorAll('.links a').forEach(a=>a.classList.toggle('on',a.dataset.v===h));$('#links').classList.remove('open');$('#burger').setAttribute('aria-expanded','false');window.scrollTo({top:0,behavior:'instant'});sky.run=h==='accueil';
 if(h==='services'&&want){document.querySelectorAll('#svcList .it').forEach(it=>openIt(it,it.querySelector('h3').textContent===want));const t=[...document.querySelectorAll('#svcList .it')].find(it=>it.classList.contains('open'));if(t)setTimeout(()=>t.scrollIntoView({behavior:'smooth',block:'start'}),300)}want=null;reveal()};
 $('#burger').addEventListener('click',()=>{const o=$('#links').classList.toggle('open');$('#burger').setAttribute('aria-expanded',o)});
-$('#form').addEventListener('submit',e=>{e.preventDefault();const f=new FormData(e.target);const s=f.getAll('svc');$('#recap').textContent=`Bonjour KIOO,\n\nNom ou marque : ${f.get('nom')||''}\nContact : ${f.get('contact')||''}\nServices : ${s.length?s.join(', '):'à définir ensemble'}\n\n${f.get('msg')||''}`;$('#done').classList.add('on')});
+$('#form').addEventListener('submit',async e=>{e.preventDefault();const fm=e.target,f=new FormData(fm);if(f.get('_honey'))return;
+const s=f.getAll('svc'),nom=(f.get('nom')||'').trim(),ct=(f.get('contact')||'').trim(),msg=(f.get('msg')||'').trim();
+if(!ct){fm.contact.focus();fm.contact.placeholder='Indiquez un email ou un numéro WhatsApp';return}
+const txt=`Bonjour KIOO,\n\nNom ou marque : ${nom}\nContact : ${ct}\nServices : ${s.length?s.join(', '):'à définir ensemble'}\n\n${msg}`;
+$('#recap').textContent=txt;$('#mailBtn').href='mailto:contact@kiooagency.com?subject='+encodeURIComponent('Demande de projet'+(nom?' : '+nom:''))+'&body='+encodeURIComponent(txt);
+const b=$('#send'),lb=b.firstChild,old=lb.textContent;lb.textContent='Envoi en cours';b.disabled=true;let ok=false;
+try{const r=await fetch('https://formsubmit.co/ajax/contact@kiooagency.com',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({'Nom ou marque':nom,'Contact':ct,'Services':s.length?s.join(', '):'à définir ensemble','Projet':msg,_subject:'Nouvelle demande KIOO'+(nom?' : '+nom:''),_replyto:ct.includes('@')?ct:undefined,_template:'table',_captcha:'false'})});const j=await r.json();ok=r.ok&&String(j.success)==='true'}catch(err){ok=false}
+lb.textContent=old;b.disabled=false;
+if(ok){$('#doneT').textContent='Merci, votre demande est bien envoyée. On revient vers vous sous 48 heures.';$('#mailBtn').style.display='none';fm.reset()}
+else{$('#doneT').textContent="L'envoi automatique n'a pas abouti. Envoyez nous ce message par mail à contact@kiooagency.com :";$('#mailBtn').style.display=''}
+$('#done').classList.add('on')});
 $('#copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('#recap').textContent);$('#copy').firstChild.textContent='Message copié'}catch(err){$('#copy').firstChild.textContent='Sélectionnez le texte'}});
 $('#yr').textContent=new Date().getFullYear();
 if(/claude|anthropic/.test(location.hostname)){const f=document.querySelector('.pv iframe');if(f)f.remove()}
