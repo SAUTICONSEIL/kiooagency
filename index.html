@@ -392,31 +392,71 @@ a:hover .circ,button:hover .circ{transform:rotate(-45deg)}
 .dh .go{position:absolute;right:clamp(14px,2vw,26px);bottom:clamp(14px,2vw,26px);display:inline-flex;align-items:center;gap:12px;height:54px;padding:0 8px 0 22px;border-radius:999px;background:#fff;color:#000;font-weight:500;transition:transform .4s}
 .dh:hover .go{transform:translateY(-3px)}
 .dh .go b{width:40px;height:40px;border-radius:50%;background:#000;color:#fff;display:grid;place-items:center}.dh .go svg{width:18px;height:18px}
+.doy2{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:14px;align-items:stretch}
+.doy2 .dh{margin:0;aspect-ratio:16/9;max-height:none}
+.doy2 .dside{display:grid;gap:10px;grid-template-rows:1fr auto}
+.doy2 .p{border-radius:var(--r);background:#1636C9;color:#fff;padding:clamp(22px,2.6vw,34px);display:flex;flex-direction:column;justify-content:flex-end;gap:14px}
+.doy2 .p h3{font-size:clamp(24px,2.4vw,34px);font-weight:500;letter-spacing:-.04em;line-height:1.05}
+.doy2 .p p{color:rgba(255,255,255,.82);font-size:14.5px}
+.dh .go{height:46px;font-size:14px}.dh .go b{width:34px;height:34px}
+.pp .top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.pp .top img{width:min(230px,60%)}
+.pp .live{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.2);font-size:12.5px;color:rgba(255,255,255,.8)}
+.pp .live i{width:8px;height:8px;border-radius:50%;background:#C8161D;animation:blink 1.4s infinite}
+@keyframes blink{50%{opacity:.25}}
+.eq{display:flex;align-items:center;gap:5px;height:42px}
+.eq i{flex:1;max-width:8px;height:100%;border-radius:9px;background:linear-gradient(180deg,#FFC21A,#F2541B,#C8161D);transform-origin:center;animation:eq 1.1s ease-in-out infinite alternate}
+.eq i:nth-child(3n){background:linear-gradient(180deg,#2BB4F2,#0A35D6)}
+@keyframes eq{0%{transform:scaleY(.15)}100%{transform:scaleY(1)}}
+.eq.big{height:70px;justify-content:center;margin-bottom:18px}.eq.big i{max-width:10px;flex:0 0 10px}
+.pp .nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;border-top:1px solid rgba(255,255,255,.12);padding-top:20px}
+.pp .nums b{display:block;font-size:clamp(22px,2.2vw,30px);font-weight:500;letter-spacing:-.04em}
+.pp .nums span{color:rgba(255,255,255,.6);font-size:12.5px}
+.pp .fb{flex-direction:column}
+.eps{margin-top:14px}
+.eph{display:flex;justify-content:space-between;align-items:center;padding:6px 4px 14px;color:var(--mute);font-size:14px}
+.eph a{color:#fff;border-bottom:1px solid rgba(255,255,255,.3)}
+.epl{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.ep{display:block;border-radius:24px;background:var(--card);border:1px solid var(--line);padding:8px 8px 16px;transition:transform .4s,background .4s}
+.ep:hover{transform:translateY(-4px);background:#2a2a2f}
+.ep .th{position:relative;display:block;aspect-ratio:16/9;border-radius:17px;overflow:hidden;background:linear-gradient(135deg,#2a2a2f,#111)}
+.ep .th img{width:100%;height:100%;object-fit:cover;filter:grayscale(.2)}
+.ep .pl{position:absolute;right:8px;bottom:8px;width:34px;height:34px;border-radius:50%;background:#fff;color:#000;display:grid;place-items:center}.ep .pl svg{width:16px;height:16px}
+.ep b{display:block;margin:12px 8px 2px;font-weight:500}
+.ep>span:last-child{display:block;margin:0 8px;color:var(--mute);font-size:13px;line-height:1.35}
+@media(max-width:1000px){.epl{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:860px){.doy2{grid-template-columns:1fr}}
+@media(max-width:600px){.epl{grid-template-columns:repeat(2,minmax(0,1fr))}.pp .nums{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:860px){.pp,.doy{grid-template-columns:1fr}}
 </style>
 <div class="wrap">
-  <div class="mh"><div><span class="eyebrow"><i></i>Podcast</span><h2 class="big" style="margin-top:12px">Pump média.</h2><p>Le podcast de l'équipe KIOO, porté aussi par Skar et son média : une vraie visibilité pour les marques qui passent au micro.</p></div></div>
+  <div class="mh"><div><span class="eyebrow"><i></i>Podcast</span><h2 class="big" style="margin-top:12px">Pump média.</h2><p>Le podcast qui explore les parcours de celles et ceux qui créent, entreprennent, réussissent ou se relèvent. Porté par l'équipe KIOO et le média de Skar : une vraie visibilité pour les marques qui passent au micro.</p></div></div>
   <div class="pp rv">
     <div class="t">
-      <img src="img/pump-logo.png" alt="PUMP. média">
-      <div><q>Puzzle de mots et de pensées.</q><p style="margin-top:14px">Des conversations sans filtre avec celles et ceux qui créent, entreprennent, réussissent ou se relèvent : culture, ambition, choix de vie et parcours.</p></div>
-      <div class="acts"><a class="btn" href="https://www.youtube.com/@PUMP.m%C3%A9dia" target="_blank" rel="noopener">YouTube<span class="ar"><svg><use href="#arw"/></svg></span></a><a class="btn o" href="https://www.instagram.com/pumppodcast_/" target="_blank" rel="noopener">Instagram<span class="ar"><svg><use href="#arw"/></svg></span></a></div>
+      <div class="top"><img src="img/pump-logo.png" alt="PUMP. média"><span class="live"><i></i>Podcast vidéo</span></div>
+      <div class="eq" aria-hidden="true"><i style="animation-delay:0.00s"></i><i style="animation-delay:-0.13s"></i><i style="animation-delay:-0.26s"></i><i style="animation-delay:-0.39s"></i><i style="animation-delay:-0.52s"></i><i style="animation-delay:-0.65s"></i><i style="animation-delay:-0.78s"></i><i style="animation-delay:-0.91s"></i><i style="animation-delay:-1.04s"></i><i style="animation-delay:-1.17s"></i><i style="animation-delay:-1.30s"></i><i style="animation-delay:-1.43s"></i><i style="animation-delay:-1.56s"></i><i style="animation-delay:-1.69s"></i></div>
+      <div><q>Puzzle de mots et de pensées.</q><p style="margin-top:14px">Des conversations profondes, sincères et sans filtre autour de la culture, de l'ambition, des choix de vie et des histoires qui construisent une trajectoire.</p></div>
+      <div class="nums"><div><b>200+</b><span>épisodes</span></div><div><b>2,8 k</b><span>abonnés YouTube</span></div><div><b>Vidéo</b><span>YouTube et Instagram</span></div></div>
+      <div class="acts"><a class="btn" href="https://www.youtube.com/@PUMP.m%C3%A9dia" target="_blank" rel="noopener">YouTube<span class="ar"><svg><use href="#arw"/></svg></span></a><a class="btn o" href="https://www.instagram.com/pumppodcast_/" target="_blank" rel="noopener">Instagram<span class="ar"><svg><use href="#arw"/></svg></span></a><a class="btn o" href="#contact" data-pick="Podcast et contenus audio">Passer au micro<span class="ar"><svg><use href="#arw"/></svg></span></a></div>
     </div>
     <div class="pv">
-      <div class="fb"><div>Les derniers épisodes de Pump<br><a href="https://www.youtube.com/@PUMP.m%C3%A9dia/videos" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M9 7l8 5-8 5z" fill="currentColor"/></svg>Voir les vidéos</a></div></div>
+      <div class="fb"><div class="eq big" aria-hidden="true"><i style="animation-delay:0.00s"></i><i style="animation-delay:-0.13s"></i><i style="animation-delay:-0.26s"></i><i style="animation-delay:-0.39s"></i><i style="animation-delay:-0.52s"></i><i style="animation-delay:-0.65s"></i><i style="animation-delay:-0.78s"></i><i style="animation-delay:-0.91s"></i><i style="animation-delay:-1.04s"></i><i style="animation-delay:-1.17s"></i><i style="animation-delay:-1.30s"></i><i style="animation-delay:-1.43s"></i><i style="animation-delay:-1.56s"></i><i style="animation-delay:-1.69s"></i></div><div>Les derniers épisodes de Pump<br><a href="https://www.youtube.com/@PUMP.m%C3%A9dia/videos" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M9 7l8 5-8 5z" fill="currentColor"/></svg>Voir les vidéos</a></div></div>
       <iframe src="https://www.youtube-nocookie.com/embed/videoseries?list=UUIItmNWtbf8GGaMazOxmd-A" title="Derniers épisodes de Pump" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
     </div>
   </div>
+  <div class="eps rv"><div class="eph"><span>Ils sont passés au micro</span><a href="https://www.youtube.com/@PUMP.m%C3%A9dia/videos" target="_blank" rel="noopener">Tous les épisodes</a></div><div class="epl"><a class="ep" href="https://www.youtube.com/watch?v=yeCGvxG5OK0" target="_blank" rel="noopener"><span class="th"><img src="https://i.ytimg.com/vi/yeCGvxG5OK0/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()"><i class="pl"><svg viewBox="0 0 24 24"><path d="M9 7l8 5-8 5z" fill="currentColor"/></svg></i></span><b>Kayna Samet</b><span>L'icône du R&B se livre</span></a><a class="ep" href="https://www.youtube.com/watch?v=YcPdEahwyYQ" target="_blank" rel="noopener"><span class="th"><img src="https://i.ytimg.com/vi/YcPdEahwyYQ/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()"><i class="pl"><svg viewBox="0 0 24 24"><path d="M9 7l8 5-8 5z" fill="currentColor"/></svg></i></span><b>Pape Seck</b><span>CAN, Sénégal et Ballon d’or</span></a><a class="ep" href="https://www.youtube.com/watch?v=Nw7DY8yDo1c" target="_blank" rel="noopener"><span class="th"><img src="https://i.ytimg.com/vi/Nw7DY8yDo1c/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()"><i class="pl"><svg viewBox="0 0 24 24"><path d="M9 7l8 5-8 5z" fill="currentColor"/></svg></i></span><b>Roseline Layo</b><span>De couturière à diva</span></a><a class="ep" href="https://www.youtube.com/watch?v=LMY6m_xI9eg" target="_blank" rel="noopener"><span class="th"><img src="https://i.ytimg.com/vi/LMY6m_xI9eg/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()"><i class="pl"><svg viewBox="0 0 24 24"><path d="M9 7l8 5-8 5z" fill="currentColor"/></svg></i></span><b>Lossa</b><span>Son histoire et les réalités du rap</span></a><a class="ep" href="https://www.youtube.com/watch?v=1KBsFIniCew" target="_blank" rel="noopener"><span class="th"><img src="https://i.ytimg.com/vi/1KBsFIniCew/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()"><i class="pl"><svg viewBox="0 0 24 24"><path d="M9 7l8 5-8 5z" fill="currentColor"/></svg></i></span><b>Dr. Yaro</b><span>Les coulisses de l’industrie musicale</span></a></div></div>
 
   <div class="mh"><div><span class="eyebrow"><i></i>Marque</span><h2 class="big" style="margin-top:12px">Depend of Yourself.</h2></div></div>
-  <a class="dh rv" href="https://sekou2206.github.io/doy-site/" target="_blank" rel="noopener" aria-label="Voir le site DOY">
-    <img src="img/doy-hero.jpg" alt="">
-    <video src="img/doy-hero.mp4" poster="img/doy-hero.jpg" autoplay muted loop playsinline preload="metadata"></video>
-    <span class="go">Voir le site DOY<b><svg><use href="#arw"/></svg></b></span>
-  </a>
-  <div class="doy rv">
-    <div class="p"><h3>La plateforme mode inclusive.</h3><p>Défilés, Casting DOY Tour et formation. DOY met en lumière des profils qui n'ont pas besoin d'être connus pour monter sur scène. La communication et l'image sont portées par l'équipe KIOO.</p></div>
-    <div style="display:grid;gap:10px;align-content:start"><a class="lk" href="https://sekou2206.github.io/doy-site/" target="_blank" rel="noopener"><div><b>Site DOY</b><span>Le site de la marque</span></div><span class="circ"><svg><use href="#arw"/></svg></span></a><a class="lk" href="https://www.instagram.com/doy.officiel/" target="_blank" rel="noopener"><div><b>Instagram</b><span>@doy.officiel</span></div><span class="circ"><svg><use href="#arw"/></svg></span></a></div>
+  <div class="doy2 rv">
+    <a class="dh" href="https://sekou2206.github.io/doy-site/" target="_blank" rel="noopener" aria-label="Voir le site DOY">
+      <img src="img/doy-hero.jpg" alt="">
+      <video src="img/doy-hero.mp4" poster="img/doy-hero.jpg" autoplay muted loop playsinline preload="metadata"></video>
+      <span class="go">Voir le site<b><svg><use href="#arw"/></svg></b></span>
+    </a>
+    <div class="dside">
+      <div class="p"><h3>La plateforme mode inclusive.</h3><p>Défilés, Casting DOY Tour et formation. DOY met en lumière des profils qui n'ont pas besoin d'être connus pour monter sur scène. La communication et l'image sont portées par l'équipe KIOO.</p></div>
+      <a class="lk" href="https://www.instagram.com/doy.officiel/" target="_blank" rel="noopener"><div><b>Instagram</b><span>@doy.officiel</span></div><span class="circ"><svg><use href="#arw"/></svg></span></a>
+    </div>
   </div>
 
   <div class="mh"><div><span class="eyebrow"><i></i>Application</span><h2 class="big" style="margin-top:12px">Anza.</h2><p>L'application des entrepreneurs, conçue par l'équipe.</p></div></div>
