@@ -581,7 +581,9 @@ if(!ct){fm.contact.focus();fm.contact.placeholder='Indiquez un email ou un numé
 const txt=`Bonjour KIOO,\n\nNom ou marque : ${nom}\nContact : ${ct}\nServices : ${s.length?s.join(', '):'à définir ensemble'}\n\n${msg}`;
 $('#recap').textContent=txt;$('#mailBtn').href='mailto:contact@kiooagency.com?subject='+encodeURIComponent('Demande de projet'+(nom?' : '+nom:''))+'&body='+encodeURIComponent(txt);
 const b=$('#send'),lb=b.firstChild,old=lb.textContent;lb.textContent='Envoi en cours';b.disabled=true;let ok=false;
-try{const r=await fetch('https://formsubmit.co/ajax/contact@kiooagency.com',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({'Nom ou marque':nom,'Contact':ct,'Services':s.length?s.join(', '):'à définir ensemble','Projet':msg,_subject:'Nouvelle demande KIOO'+(nom?' : '+nom:''),_replyto:ct.includes('@')?ct:undefined,_template:'table',_captcha:'false'})});const j=await r.json();ok=r.ok&&String(j.success)==='true'}catch(err){ok=false}
+const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),8000);
+try{const r=await fetch('https://formsubmit.co/ajax/contact@kiooagency.com',{signal:ac.signal,method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({'Nom ou marque':nom,'Contact':ct,'Services':s.length?s.join(', '):'à définir ensemble','Projet':msg,_subject:'Nouvelle demande KIOO'+(nom?' : '+nom:''),_replyto:ct.includes('@')?ct:undefined,_template:'table',_captcha:'false'})});const j=await r.json();ok=r.ok&&String(j.success)==='true'}catch(err){ok=false}
+clearTimeout(tm);
 lb.textContent=old;b.disabled=false;
 if(ok){$('#doneT').textContent='Merci, votre demande est bien envoyée. On revient vers vous sous 48 heures.';$('#mailBtn').style.display='none';fm.reset()}
 else{$('#doneT').textContent="L'envoi automatique n'a pas abouti. Envoyez nous ce message par mail à contact@kiooagency.com :";$('#mailBtn').style.display=''}
