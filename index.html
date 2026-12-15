@@ -269,6 +269,7 @@ a:hover .circ,button:hover .circ{transform:rotate(-45deg)}
 .cl .row:hover{color:var(--t,#161616)}
 .cl b{font-size:clamp(19px,1.9vw,27px);font-weight:500;letter-spacing:-.035em;line-height:1.1}
 .cl small{font-size:12.5px;opacity:.65}
+@media(min-width:901px){.clgrid .row:last-child:nth-child(3n+1){grid-column:1/-1}}
 @media(max-width:900px){.clgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:420px){.cl .row{min-height:64px;padding:12px 14px;border-radius:20px}.cl b{font-size:17px}.cl small{font-size:11.5px}}
 .wk{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
@@ -674,30 +675,16 @@ const SV=[
 {t:'Podcast et contenus audio',l:'Audio',d:'Du concept à la diffusion, avec l\'expérience de Pump et le média de Skar pour être vu et entendu.',i:'il-pod',x:['Concept','Captation','Montage','Habillage sonore','Diffusion','Visibilité médiatique']}
 ];
 const CL=[
-{n:'ML Prestige',c:'#B8E31C',s:'Partenaire auto, site 3D et identité'},
+{n:'ML Prestige',c:'#B8E31C',s:'Partenaire auto'},
 {n:'Boscolo',c:'#FFC21A'},
 {n:'The Village',c:'#2BB4F2'},
 {n:'Yuru',c:'#F2541B'},
 {n:'Groupe Accor Hotels',c:'#F3EFE7'},
-{n:'SAUTI',c:'#ff4328',t:'#fff',s:'Site animé au scroll'},
-{n:'Lolashark',c:'#d9d9df',s:'Vitrine et catalogue'},
 {n:'DOY',c:'#1636C9',t:'#fff',s:'Plateforme mode inclusive'},
-{n:'Stenpoc',c:'#2BB4F2',s:'Audit et sites web'},
-{n:'LB Sport',c:'#FFC21A',s:'Site web'},
-{n:'Sport Vision Agency',c:'#F2541B',s:'Site et visuels'},
 {n:'Ascenda Management',c:'#F3EFE7',s:'Site et CRM'},
-{n:'Domaine Family Servier',c:'#C9A44C',s:'Site et réseaux sociaux'},
-{n:'Entreprise Caiez',c:'#C8161D',t:'#fff',s:'Site web'},
-{n:'Bellelux',c:'#d9d9df',s:'Boutique en ligne'},
-{n:'M.I.C.I. Clothing',c:'#1636C9',t:'#fff',s:'Site catalogue'},
-{n:'Calandix',c:'#2BB4F2',s:'Sites web'},
-{n:'Vert la nature',c:'#FFC21A',s:'Site web'},
-{n:'Clevart',c:'#C8161D',t:'#fff',s:'Galerie d\'art en 3D',g:'a'},
-{n:'Nowemi',c:'#F2541B',s:'Galerie d\'art en 3D',g:'a'},
-{n:'Dimitri Dollou',c:'#F3EFE7',s:'Haute couture',g:'a'},
-{n:'Dabson',c:'#FFC21A',s:'Media kit',g:'a'},
-{n:'Ella Vangah',c:'#2BB4F2',s:'Chaîne YouTube',g:'a'},
-{n:'Manuel',c:'#C9A44C',s:'Portfolio créatif',g:'a'},
+{n:'Lolashark',c:'#d9d9df',s:'Vitrine et catalogue'},
+{n:'Clevart',c:'#C8161D',t:'#fff',s:'Galerie d\'art en 3D'},
+{n:'Dimitri Dollou',c:'#C9A44C',s:'Haute couture'},
 {n:'Kayna Samet',c:'#C8161D',t:'#fff',g:'p'},
 {n:'Pape Seck',c:'#FFC21A',g:'p'},
 {n:'Roseline Layo',c:'#F2541B',g:'p'},
@@ -731,7 +718,7 @@ const HOME=['Stratégie marketing et closing','Mise en relation','Direction arti
 $('#homeServices').innerHTML=HOME.map(t=>SV.find(v=>v.t===t)).map((v,k)=>`<a class="pl" href="#services" data-open="${esc(v.t)}"><img src="img/${v.i}-carte.jpg" alt="" loading="lazy"><span class="n">${esc(v.l)}</span><span class="b"><span><h3>${esc(v.t)}</h3><p>${esc(v.d.split(' : ')[0].split('.')[0])}</p></span>${AR}</span></a>`).join('');
 $('#svcList').innerHTML=SV.map((s,k)=>`<div class="it rv${k===0?' open':''}"><button type="button" aria-expanded="${k===0}"><span class="no">${String(k+1).padStart(2,'0')}</span><h3>${esc(s.t)}</h3><span class="tg">${esc(s.l)}</span><span class="pm" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></span></button><div class="bd"><div><div class="ct"><span></span><div class="tx"><p>${esc(s.d)}</p><ul>${s.x.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><a class="btn" href="#contact" data-pick="${esc(s.t)}">Demander ce service<span class="ar"><svg><use href="#arw"/></svg></span></a></div><div class="im"><img src="img/${s.i}-large.jpg" alt="" loading="lazy"></div></div></div></div></div>`).join('');
 $('#homeNames').innerHTML=CL.slice(0,5).map(c=>`<span>${esc(c.n)}</span>`).join('');
-$('#clients').innerHTML=[['m','Marques et entreprises'],['a','Artistes et créateurs'],['p','Passés au micro de Pump']].map(([g,t])=>{const L=CL.filter(c=>(c.g||'m')===g);return `<div class="clg"><div class="clh"><span>${t}</span><i>${L.length}</i></div><div class="clgrid">${L.map(c=>`<div class="row" style="--c:${c.c};--t:${c.t||'#161616'}"><b>${esc(c.n)}</b>${c.s?`<small>${esc(c.s)}</small>`:''}</div>`).join('')}</div></div>`}).join('');
+$('#clients').innerHTML=[['m','Marques, artistes et créateurs'],['p','Passés au micro de Pump']].map(([g,t])=>{const L=CL.filter(c=>(c.g||'m')===g);return `<div class="clg"><div class="clh"><span>${t}</span><i>${L.length}</i></div><div class="clgrid">${L.map(c=>`<div class="row" style="--c:${c.c};--t:${c.t||'#161616'}"><b>${esc(c.n)}</b>${c.s?`<small>${esc(c.s)}</small>`:''}</div>`).join('')}</div></div>`}).join('');
 const mem=m=>`<button type="button" class="mem rv" data-id="${m.id}"><span class="ph"><img loading="lazy" decoding="async" src="img/${m.i}" alt="" style="object-position:${m.p}">${m.photo?'':`<span class="ini">${esc(m.ini)}</span>`}${AR}</span><span><span class="nm">${esc(m.n)}</span><span class="rl">${esc(m.h)}</span></span></button>`;
 $('#homeTeam').innerHTML=TM.map(mem).join('');
 $('#teamGrid').innerHTML=TM.map(mem).join('');
