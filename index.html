@@ -441,22 +441,23 @@ a:hover .circ,button:hover .circ{transform:rotate(-45deg)}
 @media(max-width:1000px){.epl{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:860px){.doy2{grid-template-columns:1fr}}
 @media(max-width:600px){.epl{grid-template-columns:repeat(2,minmax(0,1fr))}.pp .nums{grid-template-columns:repeat(3,1fr)}}
-.mlx{border-radius:var(--r);overflow:hidden;background:radial-gradient(80% 90% at 85% 0%,#2a2f1a 0%,#141416 55%,#0d0d0f 100%);border:1px solid var(--line);padding:clamp(22px,3.4vw,44px);color:#fff}
+.mlx{border-radius:var(--r);overflow:hidden;background:radial-gradient(80% 90% at 85% 0%,#2b2212 0%,#121110 55%,#0a0a0a 100%);border:1px solid rgba(212,168,90,.28);padding:clamp(22px,3.4vw,44px);color:#fff}
 .mlx .top{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap}
-.mlx .lg{width:min(300px,70vw);height:auto;display:block}
+.mlx .lg{width:min(340px,78vw);height:auto;display:block}
 .mlx .uv{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
-.mlx .uv span{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.16);font-size:13.5px}
-.mlx .uv b{color:#B8E31C;font-weight:600;font-size:12px}
+.mlx .uv span{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;border:1px solid rgba(212,168,90,.35);font-size:13.5px;color:#efe6d2}
+.mlx .uv b{color:#D4A85A;font-weight:600;font-size:12px}
 .mlx .acts{display:flex;flex-wrap:wrap;gap:8px}
-.mlx .btn{background:#B8E31C;color:#111}.mlx .btn .ar{background:#111;color:#B8E31C}
-.mlx .btn.o{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.25)}.mlx .btn.o .ar{background:#fff;color:#111}
+.mlx .btn{background:linear-gradient(135deg,#E9C77E,#C9963E);color:#111}.mlx .btn .ar{background:#111;color:#D4A85A}
+.mlx .btn.o{background:transparent;color:#efe6d2;border:1px solid rgba(212,168,90,.45)}.mlx .btn.o .ar{background:#D4A85A;color:#111}
 .mlx .fleet{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-top:clamp(22px,3vw,36px)}
-.mlx figure{display:flex;flex-direction:column;margin:0;border-radius:22px;overflow:hidden;background:#eceae6;color:#111;transition:transform .5s}
+.mlx figure{display:flex;flex-direction:column;margin:0;border-radius:22px;overflow:hidden;background:#eceae6;color:#efe6d2;border:1px solid rgba(212,168,90,.25);transition:transform .5s,border-color .5s}
+.mlx figure:hover{border-color:#D4A85A}
 .mlx figure:hover{transform:translateY(-6px)}
 .mlx figure img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
-.mlx figcaption{flex:1;padding:10px 14px 14px;background:#fff}
+.mlx figcaption{flex:1;padding:10px 14px 14px;background:#0f0e0c}
 .mlx figcaption b{display:block;font-size:14px;font-weight:600;line-height:1.2}
-.mlx figcaption span{font-size:12px;color:#6b6b6b}
+.mlx figcaption span{font-size:12px;color:#D4A85A}
 @media(max-width:1000px){.mlx .fleet{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:600px){.mlx .fleet{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-left:-22px;margin-right:-22px;padding:0 22px 4px;scrollbar-width:none}.mlx .fleet::-webkit-scrollbar{display:none}.mlx figure{flex:0 0 62%;scroll-snap-align:start}.mlx{padding:22px}}
 @media(max-width:860px){.pp,.doy{grid-template-columns:1fr}}
@@ -526,7 +527,7 @@ a:hover .circ,button:hover .circ{transform:rotate(-45deg)}
   <div class="mh"><div><span class="eyebrow"><i></i>Partenaire auto</span><h2 class="big" style="margin-top:12px">ML Prestige.</h2><p>Location de véhicules de luxe, atelier et mise en relation. Pour un tournage, un événement, un shooting ou une arrivée qui marque, on vous met au volant avec ML Prestige.</p></div></div>
   <div class="mlx rv">
     <div class="top">
-      <div><img class="lg" src="img/mlp/logo.png" alt="ML Prestige" loading="lazy"><div class="uv"><span><b>01</b>Location</span><span><b>02</b>Atelier</span><span><b>03</b>Partenariat</span></div></div>
+      <div><img class="lg" src="img/mlp/logo-wings.png" alt="ML Prestige" loading="lazy"><div class="uv"><span><b>01</b>Location</span><span><b>02</b>Atelier</span><span><b>03</b>Partenariat</span></div></div>
       <div class="acts"><a class="btn" href="https://sekou2206.github.io/ml-prestige/" target="_blank" rel="noopener">Voir le site<span class="ar"><svg><use href="#arw"/></svg></span></a><a class="btn o" href="https://www.instagram.com/ml.prestige/" target="_blank" rel="noopener">@ml.prestige<span class="ar"><svg><use href="#arw"/></svg></span></a><a class="btn o" href="#contact" data-pick="Mise en relation">Réserver avec KIOO<span class="ar"><svg><use href="#arw"/></svg></span></a></div>
     </div>
     <div class="fleet"><figure><img src="img/mlp/urus.jpg" alt="Lamborghini Urus" loading="lazy" decoding="async"><figcaption><b>Lamborghini Urus</b><span>SUV de prestige</span></figcaption></figure><figure><img src="img/mlp/f8-spider.jpg" alt="Ferrari F8 Spider" loading="lazy" decoding="async"><figcaption><b>Ferrari F8 Spider</b><span>Cabriolet</span></figcaption></figure><figure><img src="img/mlp/amg-gt.jpg" alt="Mercedes AMG GT" loading="lazy" decoding="async"><figcaption><b>Mercedes AMG GT</b><span>Coupé sport</span></figcaption></figure><figure><img src="img/mlp/g63.jpg" alt="Mercedes G63" loading="lazy" decoding="async"><figcaption><b>Mercedes G63</b><span>Tout terrain de luxe</span></figcaption></figure><figure><img src="img/mlp/rs6.jpg" alt="Audi RS6" loading="lazy" decoding="async"><figcaption><b>Audi RS6</b><span>Break sportif</span></figcaption></figure><figure><img src="img/mlp/rs3.jpg" alt="Audi RS3" loading="lazy" decoding="async"><figcaption><b>Audi RS3</b><span>Compacte sportive</span></figcaption></figure></div>
@@ -675,7 +676,7 @@ const SV=[
 {t:'Podcast et contenus audio',l:'Audio',d:'Du concept à la diffusion, avec l\'expérience de Pump et le média de Skar pour être vu et entendu.',i:'il-pod',x:['Concept','Captation','Montage','Habillage sonore','Diffusion','Visibilité médiatique']}
 ];
 const CL=[
-{n:'ML Prestige',c:'#B8E31C',s:'Partenaire auto'},
+{n:'ML Prestige',c:'#D4A85A',s:'Partenaire auto'},
 {n:'Boscolo',c:'#FFC21A'},
 {n:'The Village',c:'#2BB4F2'},
 {n:'Yuru',c:'#F2541B'},
