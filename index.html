@@ -318,7 +318,7 @@ a:hover .circ,button:hover .circ{transform:rotate(-45deg)}
 </section>
 
 <section class="view" data-view="media">
-<div class="wrap"><div class="ph1"><svg class="caps" viewBox="0 0 72 150" aria-hidden="true"><use href="#cap"/></svg><h1 class="big">Voix, marques<br>et projets.</h1><p>Le podcast, les marques, le studio et les solutions portées par l'équipe.</p></div></div>
+<div class="wrap"><div class="ph1"><svg class="caps" viewBox="0 0 72 150" aria-hidden="true"><use href="#cap"/></svg><h1 class="big">Voix, marques<br>et projets.</h1><p>Le podcast, les marques, nos partenaires et les solutions portées par l'équipe.</p></div></div>
 <style>
 .mh{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;padding:clamp(60px,7vw,100px) 0 24px}
 .mh h2{font-size:clamp(32px,4.4vw,62px)}
@@ -440,6 +440,24 @@ a:hover .circ,button:hover .circ{transform:rotate(-45deg)}
 @media(max-width:1000px){.epl{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:860px){.doy2{grid-template-columns:1fr}}
 @media(max-width:600px){.epl{grid-template-columns:repeat(2,minmax(0,1fr))}.pp .nums{grid-template-columns:repeat(3,1fr)}}
+.mlx{border-radius:var(--r);overflow:hidden;background:radial-gradient(80% 90% at 85% 0%,#2a2f1a 0%,#141416 55%,#0d0d0f 100%);border:1px solid var(--line);padding:clamp(22px,3.4vw,44px);color:#fff}
+.mlx .top{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap}
+.mlx .lg{width:min(300px,70vw);height:auto;display:block}
+.mlx .uv{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.mlx .uv span{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.16);font-size:13.5px}
+.mlx .uv b{color:#B8E31C;font-weight:600;font-size:12px}
+.mlx .acts{display:flex;flex-wrap:wrap;gap:8px}
+.mlx .btn{background:#B8E31C;color:#111}.mlx .btn .ar{background:#111;color:#B8E31C}
+.mlx .btn.o{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.25)}.mlx .btn.o .ar{background:#fff;color:#111}
+.mlx .fleet{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-top:clamp(22px,3vw,36px)}
+.mlx figure{display:flex;flex-direction:column;margin:0;border-radius:22px;overflow:hidden;background:#eceae6;color:#111;transition:transform .5s}
+.mlx figure:hover{transform:translateY(-6px)}
+.mlx figure img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
+.mlx figcaption{flex:1;padding:10px 14px 14px;background:#fff}
+.mlx figcaption b{display:block;font-size:14px;font-weight:600;line-height:1.2}
+.mlx figcaption span{font-size:12px;color:#6b6b6b}
+@media(max-width:1000px){.mlx .fleet{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){.mlx .fleet{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-left:-22px;margin-right:-22px;padding:0 22px 4px;scrollbar-width:none}.mlx .fleet::-webkit-scrollbar{display:none}.mlx figure{flex:0 0 62%;scroll-snap-align:start}.mlx{padding:22px}}
 @media(max-width:860px){.pp,.doy{grid-template-columns:1fr}}
 </style>
 <div class="wrap">
@@ -497,11 +515,21 @@ a:hover .circ,button:hover .circ{transform:rotate(-45deg)}
     </div>
     <div class="side">
       <div class="facts"><div><b>163 m²</b><span>Plateaux et loges</span></div><div><b>8 m</b><span>Cyclorama blanc deux faces</span></div><div><b>4 micros</b><span>Studio podcast Shure</span></div><div><b>4K</b><span>Régie multicaméra</span></div></div>
-      <a class="lk" href="https://mvstudioparis.fr/" target="_blank" rel="noopener"><div><b>Site MV Studio</b><span>mvstudioparis.fr</span></div><span class="circ"><svg><use href="#arw"/></svg></span></a>
+      <a class="lk" href="https://sekou2206.github.io/ml-prestige/" target="_blank" rel="noopener"><div><b>ML Prestige, notre partenaire auto</b><span>Véhicules de luxe · @ml.prestige</span></div><span class="circ"><svg><use href="#arw"/></svg></span></a>
+    <a class="lk" href="https://mvstudioparis.fr/" target="_blank" rel="noopener"><div><b>Site MV Studio</b><span>mvstudioparis.fr</span></div><span class="circ"><svg><use href="#arw"/></svg></span></a>
       <a class="lk" href="https://www.instagram.com/mvstudio_paris/" target="_blank" rel="noopener"><div><b>Instagram</b><span>@mvstudio_paris</span></div><span class="circ"><svg><use href="#arw"/></svg></span></a>
     </div>
   </div>
   <div class="mvg rv"><figure><img src="https://mvstudioparis.fr/bargozaries/media_1794919512547_0a5d072dfd36281a67bebc65.jpg" alt="Cyclorama, MV Studio" loading="lazy" onerror="this.onerror=null;this.src='img/il-studio-carte.jpg'"><figcaption>Cyclorama</figcaption></figure><figure><img src="https://mvstudioparis.fr/bargozaries/media_1794919450212_aa1a6f9ee3d450310b377cd8.jpg" alt="Studio podcast, MV Studio" loading="lazy" onerror="this.onerror=null;this.src='img/il-studio-carte.jpg'"><figcaption>Studio podcast</figcaption></figure><figure><img src="https://mvstudioparis.fr/bargozaries/media_1794919294921_ad77ba628c8d72f9ed6f1882.jpg" alt="Plateau multicaméra, MV Studio" loading="lazy" onerror="this.onerror=null;this.src='img/il-studio-carte.jpg'"><figcaption>Plateau multicaméra</figcaption></figure><figure><img src="https://mvstudioparis.fr/bargozaries/media_1794919629789_079b255132964ef9f2bd710f.jpg" alt="Live et streaming, MV Studio" loading="lazy" onerror="this.onerror=null;this.src='img/il-studio-carte.jpg'"><figcaption>Live et streaming</figcaption></figure></div>
+
+  <div class="mh"><div><span class="eyebrow"><i></i>Partenaire auto</span><h2 class="big" style="margin-top:12px">ML Prestige.</h2><p>Location de véhicules de luxe, atelier et mise en relation. Pour un tournage, un événement, un shooting ou une arrivée qui marque, on vous met au volant avec ML Prestige.</p></div></div>
+  <div class="mlx rv">
+    <div class="top">
+      <div><img class="lg" src="img/mlp/logo.png" alt="ML Prestige" loading="lazy"><div class="uv"><span><b>01</b>Location</span><span><b>02</b>Atelier</span><span><b>03</b>Partenariat</span></div></div>
+      <div class="acts"><a class="btn" href="https://sekou2206.github.io/ml-prestige/" target="_blank" rel="noopener">Voir le site<span class="ar"><svg><use href="#arw"/></svg></span></a><a class="btn o" href="https://www.instagram.com/ml.prestige/" target="_blank" rel="noopener">@ml.prestige<span class="ar"><svg><use href="#arw"/></svg></span></a><a class="btn o" href="#contact" data-pick="Mise en relation">Réserver avec KIOO<span class="ar"><svg><use href="#arw"/></svg></span></a></div>
+    </div>
+    <div class="fleet"><figure><img src="img/mlp/urus.jpg" alt="Lamborghini Urus" loading="lazy" decoding="async"><figcaption><b>Lamborghini Urus</b><span>SUV de prestige</span></figcaption></figure><figure><img src="img/mlp/f8-spider.jpg" alt="Ferrari F8 Spider" loading="lazy" decoding="async"><figcaption><b>Ferrari F8 Spider</b><span>Cabriolet</span></figcaption></figure><figure><img src="img/mlp/amg-gt.jpg" alt="Mercedes AMG GT" loading="lazy" decoding="async"><figcaption><b>Mercedes AMG GT</b><span>Coupé sport</span></figcaption></figure><figure><img src="img/mlp/g63.jpg" alt="Mercedes G63" loading="lazy" decoding="async"><figcaption><b>Mercedes G63</b><span>Tout terrain de luxe</span></figcaption></figure><figure><img src="img/mlp/rs6.jpg" alt="Audi RS6" loading="lazy" decoding="async"><figcaption><b>Audi RS6</b><span>Break sportif</span></figcaption></figure><figure><img src="img/mlp/rs3.jpg" alt="Audi RS3" loading="lazy" decoding="async"><figcaption><b>Audi RS3</b><span>Compacte sportive</span></figcaption></figure></div>
+  </div>
   <div style="height:90px"></div>
 </div>
 </section>
@@ -640,17 +668,17 @@ const SV=[
 {t:'Création de sites web',l:'Web',d:'Des sites qui marquent et qui vendent : vitrines, boutiques en ligne, plateformes sur mesure et expériences 3D.',i:'il-web',x:['Sites vitrines','Boutiques en ligne','Plateformes sur mesure','Expériences 3D','SEO et performance','Maintenance']},
 {t:'Accompagnement web',l:'Réseaux',d:'On fait vivre votre présence en ligne chaque mois : réseaux sociaux, contenus, suivi et évolution du site.',i:'il-acc',x:['Gestion des réseaux','Calendrier éditorial','Création de contenus','Suivi du site','Rapports mensuels','Formule mensuelle']},
 {t:'Stratégie marketing et closing',l:'Vente',d:'Une stratégie claire, des offres qui convertissent et un closing qui transforme les prospects en clients.',i:'il-strat',x:['Stratégie marketing','Offres et tunnel de vente','Closing','Scripts d\'appel','Suivi des ventes']},
-{t:'Mise en relation',l:'Réseau',d:'Le bon contact pour chaque besoin : location de véhicules, lieux de réception, prestataires, collaborations de marques et partenariats.',i:'il-rel',x:['Location de véhicules','Lieux de réception','Prestataires de services','Collaborations de marques','Partenariats']},
+{t:'Mise en relation',l:'Réseau',d:'Le bon contact pour chaque besoin : location de véhicules de luxe avec notre partenaire ML Prestige, lieux de réception, prestataires, collaborations de marques et partenariats.',i:'il-rel',x:['Location de véhicules','Lieux de réception','Prestataires de services','Collaborations de marques','Partenariats']},
 {t:'Promotion de formations professionnelles',l:'Formation',d:'On fait connaître vos formations : communication, campagnes et inscriptions, auprès du bon public.',i:'il-form',x:['Lancement de formation','Campagnes réseaux','Page d\'inscription','Visibilité et partenariats','Suivi des inscriptions']},
 {t:'Automatisation et outils',l:'Outils',d:'On connecte vos outils pour gagner du temps : CRM, facturation, notifications et tableaux de bord.',i:'il-auto',x:['Workflows n8n','Make et Zapier','CRM sur mesure','Facturation','Connexions API','Tableaux de bord']},
 {t:'Podcast et contenus audio',l:'Audio',d:'Du concept à la diffusion, avec l\'expérience de Pump et le média de Skar pour être vu et entendu.',i:'il-pod',x:['Concept','Captation','Montage','Habillage sonore','Diffusion','Visibilité médiatique']}
 ];
 const CL=[
+{n:'ML Prestige',c:'#B8E31C',s:'Partenaire auto, site 3D et identité'},
 {n:'Boscolo',c:'#FFC21A'},
 {n:'The Village',c:'#2BB4F2'},
 {n:'Yuru',c:'#F2541B'},
 {n:'Groupe Accor Hotels',c:'#F3EFE7'},
-{n:'ML Prestige',c:'#C9A44C',s:'Site 3D et identité'},
 {n:'SAUTI',c:'#ff4328',t:'#fff',s:'Site animé au scroll'},
 {n:'Lolashark',c:'#d9d9df',s:'Vitrine et catalogue'},
 {n:'DOY',c:'#1636C9',t:'#fff',s:'Plateforme mode inclusive'},
