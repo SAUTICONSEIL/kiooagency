@@ -11,7 +11,7 @@
 <style>
 :root{--bg:#18181b;--soft:#2a2a2f;--card:#212125;--ink:#F3F0EA;--mute:#a09b93;--dim:#77736c;--line:rgba(255,255,255,.07);--line2:rgba(255,255,255,.16);--dark:#212125;--r:34px;--ease:cubic-bezier(.22,.8,.24,1);color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:100px}
+html{scroll-padding-top:100px;overflow-x:clip}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Poppins,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}
 img{display:block;width:100%;height:100%;object-fit:cover}
@@ -458,8 +458,8 @@ a:hover .circ,button:hover .circ{transform:rotate(-45deg)}
   <div class="mh"><div><span class="eyebrow"><i></i>Marque</span><h2 class="big" style="margin-top:12px">Depend of Yourself.</h2></div></div>
   <div class="doy2 rv">
     <a class="dh" href="https://sekou2206.github.io/doy-site/" target="_blank" rel="noopener" aria-label="Voir le site DOY">
-      <img src="img/doy-hero.jpg" alt="">
-      <video src="img/doy-hero.mp4" poster="img/doy-hero.jpg" autoplay muted loop playsinline preload="metadata"></video>
+      <img loading="lazy" decoding="async" src="img/doy-hero.jpg" alt="">
+      <video data-src="img/doy-hero.mp4" poster="img/doy-hero.jpg" muted loop playsinline preload="none"></video>
       <span class="go">Voir le site<b><svg><use href="#arw"/></svg></b></span>
     </a>
     <div class="dside">
@@ -487,8 +487,8 @@ a:hover .circ,button:hover .circ{transform:rotate(-45deg)}
   <div class="mh"><div><span class="eyebrow"><i></i>Studio partenaire</span><h2 class="big" style="margin-top:12px">MV Studio.</h2><p>Nous avons accès à MV Studio, un lieu de production de 163 m² à Coignières dans les Yvelines. Vos shootings, tournages, podcasts et émissions se font dans un espace pro, et KIOO s'occupe du reste : direction artistique, contenus et diffusion.</p></div></div>
   <div class="mv rv">
     <div class="vid">
-      <img src="img/il-studio-large.jpg" alt="">
-      <video src="https://dc.bodymind.zone/mvstudio.mp4" poster="img/il-studio-large.jpg" autoplay muted loop playsinline preload="metadata" onerror="this.remove()"></video>
+      <img loading="lazy" decoding="async" src="img/il-studio-large.jpg" alt="">
+      <video data-src="https://dc.bodymind.zone/mvstudio.mp4" poster="img/il-studio-large.jpg" muted loop playsinline preload="none" onerror="this.remove()"></video>
       <div class="cap"><div><b>Le plateau en images.</b><span>Cyclorama, studio podcast et régie 4K</span></div><a class="btn lt" href="#contact" data-pick="Studio photo, vidéo et podcast">Réserver avec KIOO<span class="ar"><svg><use href="#arw"/></svg></span></a></div>
     </div>
     <div class="side">
@@ -560,14 +560,35 @@ form .btn{justify-self:start}
 .foot .lockup svg{width:clamp(32px,4.4vw,58px);height:clamp(66px,9.2vw,120px);--hole:#212125}
 .foot p{color:#a9a49b;margin-top:18px;max-width:34ch}
 .foot nav{display:grid;gap:8px;align-content:start}
-.foot nav a{color:#a9a49b}.foot nav a:hover{color:#fff}
+.foot nav a{color:#a9a49b;overflow-wrap:anywhere}.foot nav a:hover{color:#fff}
+.foot .fmail{display:inline-block;margin-top:14px;color:#F3EFE7;border-bottom:1px solid rgba(255,255,255,.3)}
 .foot small{grid-column:1/-1;color:#7d786f;font-size:13px;border-top:1px solid rgba(255,255,255,.1);padding-top:20px}
-@media(max-width:760px){.foot .in{grid-template-columns:1fr 1fr}.foot .in>div:first-child{grid-column:1/-1}}
+@media(max-width:760px){.foot .in{grid-template-columns:1fr 1fr;gap:22px}.foot .in>div:first-child{grid-column:1/-1}.foot nav a{font-size:14px}}
+@media(max-width:600px){
+.epl{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;margin:0 calc(-1*clamp(14px,2.6vw,32px));padding:0 clamp(14px,2.6vw,32px) 6px;scrollbar-width:none}
+.epl::-webkit-scrollbar{display:none}
+.ep{flex:0 0 68%;scroll-snap-align:start}
+.step{flex-direction:row;align-items:flex-start;min-height:0;gap:16px;padding:18px}
+.step span{flex:0 0 26px;height:44px}
+.pv{min-height:0;aspect-ratio:16/9}
+.pp .fb .eq.big{height:44px;margin-bottom:10px}
+.az{padding:22px}
+.az .st{min-height:240px}
+.az .cap{max-width:74%;padding:10px 14px}
+.mv .vid{min-height:260px}
+.mv .vid .cap{padding:16px}
+.mv .facts{padding:18px;gap:14px}
+.mv .facts b{font-size:24px}
+.mh{padding-top:56px}
+.doy2 .p{padding:22px}
+.pk span{height:auto;min-height:40px;padding:8px 16px;line-height:1.3;white-space:normal}
+}
+
 </style>
 <footer class="foot"><div class="wrap"><div class="in">
-  <div><div class="lockup"><svg aria-hidden="true"><use href="#cap"/></svg>KIOO</div><p>On ne crée pas votre image. On la révèle.</p></div>
+  <div><div class="lockup"><svg aria-hidden="true"><use href="#cap"/></svg>KIOO</div><p>On ne crée pas votre image. On la révèle.</p><a class="fmail" href="mailto:contact@kiooagency.com">contact@kiooagency.com</a></div>
   <nav aria-label="Pages"><a href="#accueil">Accueil</a><a href="#services">Services</a><a href="#confiance">Références</a><a href="#media">Média</a><a href="#equipe">Équipe</a><a href="#contact">Contact</a></nav>
-  <nav aria-label="Réseaux"><a href="mailto:contact@kiooagency.com">contact@kiooagency.com</a><a href="https://www.instagram.com/doy.officiel/" target="_blank" rel="noopener">DOY</a><a href="https://www.instagram.com/pumppodcast_/" target="_blank" rel="noopener">Pump média</a><a href="https://www.anza.website/" target="_blank" rel="noopener">Anza</a><a href="https://scproject.tech/" target="_blank" rel="noopener">SC Project</a></nav>
+  <nav aria-label="Réseaux"><a href="https://www.instagram.com/doy.officiel/" target="_blank" rel="noopener">DOY</a><a href="https://www.instagram.com/pumppodcast_/" target="_blank" rel="noopener">Pump média</a><a href="https://www.anza.website/" target="_blank" rel="noopener">Anza</a><a href="https://scproject.tech/" target="_blank" rel="noopener">SC Project</a></nav>
   <small>KIOO, agence créative. Kioo signifie miroir en swahili. © <span id="yr"></span></small>
 </div></div></footer>
 
@@ -600,7 +621,7 @@ form .btn{justify-self:start}
   <div class="veil" data-close></div>
   <div class="panel">
     <button class="x" data-close aria-label="Fermer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
-    <div class="cvp"><div class="f"><img id="cvI" alt=""><span class="ini" id="cvIni"></span></div></div>
+    <div class="cvp"><div class="f"><img loading="lazy" decoding="async" id="cvI" alt=""><span class="ini" id="cvIni"></span></div></div>
     <div class="cvr"><div class="cvc" id="cvB"></div></div>
   </div>
 </div>
@@ -658,7 +679,7 @@ $('#homeServices').innerHTML=HOME.map(t=>SV.find(v=>v.t===t)).map((v,k)=>`<a cla
 $('#svcList').innerHTML=SV.map((s,k)=>`<div class="it rv${k===0?' open':''}"><button type="button" aria-expanded="${k===0}"><span class="no">${String(k+1).padStart(2,'0')}</span><h3>${esc(s.t)}</h3><span class="tg">${esc(s.l)}</span><span class="pm" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></span></button><div class="bd"><div><div class="ct"><span></span><div class="tx"><p>${esc(s.d)}</p><ul>${s.x.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><a class="btn" href="#contact" data-pick="${esc(s.t)}">Demander ce service<span class="ar"><svg><use href="#arw"/></svg></span></a></div><div class="im"><img src="img/${s.i}-large.jpg" alt="" loading="lazy"></div></div></div></div></div>`).join('');
 $('#homeNames').innerHTML=CL.slice(0,5).map(c=>`<span>${esc(c.n)}</span>`).join('');
 $('#clients').innerHTML=CL.map(c=>`<div class="row" style="--c:${c.c};--t:${c.t||'#161616'}"><b>${esc(c.n)}</b><small>${esc(c.s||'')}</small></div>`).join('');
-const mem=m=>`<button type="button" class="mem rv" data-id="${m.id}"><span class="ph"><img src="img/${m.i}" alt="" style="object-position:${m.p}">${m.photo?'':`<span class="ini">${esc(m.ini)}</span>`}${AR}</span><span><span class="nm">${esc(m.n)}</span><span class="rl">${esc(m.h)}</span></span></button>`;
+const mem=m=>`<button type="button" class="mem rv" data-id="${m.id}"><span class="ph"><img loading="lazy" decoding="async" src="img/${m.i}" alt="" style="object-position:${m.p}">${m.photo?'':`<span class="ini">${esc(m.ini)}</span>`}${AR}</span><span><span class="nm">${esc(m.n)}</span><span class="rl">${esc(m.h)}</span></span></button>`;
 $('#homeTeam').innerHTML=TM.map(mem).join('');
 $('#teamGrid').innerHTML=TM.map(mem).join('');
 $('#pk').innerHTML=SV.map(s=>`<label><input type="checkbox" name="svc" value="${esc(s.t)}"><span>${esc(s.t)}</span></label>`).join('');
@@ -697,6 +718,7 @@ document.querySelectorAll('.az').forEach(r=>{const T=['Votre journée est prête
 const go=k=>{i=k;r.querySelectorAll('.lap .scr').forEach((e,j)=>e.classList.toggle('on',j===i));r.querySelectorAll('.ph .scr').forEach((e,j)=>e.classList.toggle('on',j===i));
 bars.forEach((b,j)=>{b.classList.remove('on');b.classList.toggle('done',j<i)});void bars[i].offsetWidth;bars[i].classList.add('on');r.querySelector('.azn').textContent=String(i+1).padStart(2,'0');r.querySelector('.azt').textContent=T[i]};
 go(0);setInterval(()=>{if(!document.hidden&&r.offsetParent!==null)go((i+1)%T.length)},3400)});
+(()=>{const vs=document.querySelectorAll('video[data-src]');const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){if(!v.src){v.src=v.dataset.src}v.play().catch(()=>{})}else if(v.src){v.pause()}}),{rootMargin:'200px'});vs.forEach(v=>io.observe(v))})();
 $('#yr').textContent=new Date().getFullYear();
 if(/claude|anthropic/.test(location.hostname)){const f=document.querySelector('.pv iframe');if(f)f.remove()}
 
