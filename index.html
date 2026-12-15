@@ -132,7 +132,7 @@ a:hover .circ,button:hover .circ{transform:rotate(-45deg)}
 <style>
 .trust{margin-top:clamp(80px,10vw,140px);border-radius:var(--r);background:var(--card);border:1px solid var(--line);padding:clamp(24px,4vw,52px)}
 .trust .names{display:flex;flex-wrap:wrap;gap:10px 14px;margin-top:30px}
-.trust .names span{font-size:clamp(20px,2.6vw,38px);font-weight:500;letter-spacing:-.03em;color:var(--ink);padding:6px 22px;border-radius:999px;border:1px solid var(--line);transition:background .5s,color .5s}
+.trust .names span{flex:1 1 auto;text-align:center;font-size:clamp(20px,2.6vw,38px);font-weight:500;letter-spacing:-.03em;color:var(--ink);padding:6px 22px;border-radius:999px;border:1px solid var(--line);transition:background .5s,color .5s}
 .trust .names span:hover{background:var(--ink);color:var(--bg)}
 .trust .ft{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-top:34px;padding-top:24px;border-top:1px solid var(--line)}
 .trust .ft p{color:var(--mute);max-width:48ch}
@@ -717,7 +717,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const HOME=['Stratégie marketing et closing','Mise en relation','Direction artistique','Création de sites web'];
 $('#homeServices').innerHTML=HOME.map(t=>SV.find(v=>v.t===t)).map((v,k)=>`<a class="pl" href="#services" data-open="${esc(v.t)}"><img src="img/${v.i}-carte.jpg" alt="" loading="lazy"><span class="n">${esc(v.l)}</span><span class="b"><span><h3>${esc(v.t)}</h3><p>${esc(v.d.split(' : ')[0].split('.')[0])}</p></span>${AR}</span></a>`).join('');
 $('#svcList').innerHTML=SV.map((s,k)=>`<div class="it rv${k===0?' open':''}"><button type="button" aria-expanded="${k===0}"><span class="no">${String(k+1).padStart(2,'0')}</span><h3>${esc(s.t)}</h3><span class="tg">${esc(s.l)}</span><span class="pm" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></span></button><div class="bd"><div><div class="ct"><span></span><div class="tx"><p>${esc(s.d)}</p><ul>${s.x.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><a class="btn" href="#contact" data-pick="${esc(s.t)}">Demander ce service<span class="ar"><svg><use href="#arw"/></svg></span></a></div><div class="im"><img src="img/${s.i}-large.jpg" alt="" loading="lazy"></div></div></div></div></div>`).join('');
-$('#homeNames').innerHTML=CL.slice(0,5).map(c=>`<span>${esc(c.n)}</span>`).join('');
+$('#homeNames').innerHTML=CL.filter(c=>c.g!=='p').map(c=>`<span>${esc(c.n)}</span>`).join('');
 $('#clients').innerHTML=[['m','Marques, artistes et créateurs'],['p','Passés au micro de Pump']].map(([g,t])=>{const L=CL.filter(c=>(c.g||'m')===g);return `<div class="clg"><div class="clh"><span>${t}</span><i>${L.length}</i></div><div class="clgrid">${L.map(c=>`<div class="row" style="--c:${c.c};--t:${c.t||'#161616'}"><b>${esc(c.n)}</b>${c.s?`<small>${esc(c.s)}</small>`:''}</div>`).join('')}</div></div>`}).join('');
 const mem=m=>`<button type="button" class="mem rv" data-id="${m.id}"><span class="ph"><img loading="lazy" decoding="async" src="img/${m.i}" alt="" style="object-position:${m.p}">${m.photo?'':`<span class="ini">${esc(m.ini)}</span>`}${AR}</span><span><span class="nm">${esc(m.n)}</span><span class="rl">${esc(m.h)}</span></span></button>`;
 $('#homeTeam').innerHTML=TM.map(mem).join('');
