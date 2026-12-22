@@ -113,6 +113,21 @@ a:hover .tt{text-decoration:underline;text-decoration-thickness:1px;text-underli
 <section class="grid"><div class="w"><div class="g3" id="g3"></div></div></section>
 
 <style>
+.act{padding:0 0 80px}
+.ag2{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:40px}
+.ag2 .lead .im{aspect-ratio:4/5;margin-bottom:16px}
+.ag2 .lead .tt{font-size:clamp(26px,2.4vw,34px);margin-top:10px}
+.ag2 .q{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 32px}
+.ag2 .q .im{aspect-ratio:3/2;margin-bottom:14px}
+.ag2 .q .tt{font-size:21px;margin-top:8px}
+@media(max-width:860px){.ag2{grid-template-columns:1fr}}
+@media(max-width:560px){.ag2 .q{grid-template-columns:1fr}}
+</style>
+<section class="act"><div class="w"><div class="sh l"><h2>Dans l’actu</h2><a href="#">Toute l’actualité</a></div><div class="ag2">
+<a class="lead" href="#"><div class="im"><img src="img/parker.jpg" alt="Graham Parker sur scène" loading="lazy"></div><span class="ki">Musique · Entretien</span><h3 class="tt">Graham Parker : « J’écoutais en 1968 les précurseurs du punk »</h3><span class="by">Les 50 ans de Howlin’ Wind</span></a>
+<div class="q" id="aq"></div></div></div></section>
+
+<style>
 .iss{background:var(--sand);padding:70px 0}
 .iss .w{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:56px;align-items:stretch}
 .iss .cv .im{aspect-ratio:641/906;box-shadow:0 24px 50px rgba(26,24,70,.18)}
@@ -153,6 +168,10 @@ a:hover .tt{text-decoration:underline;text-decoration-thickness:1px;text-underli
 .dg .side{display:grid;gap:28px}
 .dg .side .im{aspect-ratio:16/10;margin-bottom:14px}
 .dg .side .tt{font-size:21px;margin-top:8px}
+.d4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;margin-top:44px;padding-top:34px;border-top:1px solid rgba(255,255,255,.25)}
+.d4 .im{aspect-ratio:4/3;margin-bottom:12px}
+.d4 .tt{font-size:19px;margin-top:8px}
+@media(max-width:860px){.d4{grid-template-columns:1fr 1fr}}
 .dk .more{text-align:center;margin-top:46px}
 .dk .btn{border-color:#fff}.dk .btn:hover{background:#fff;color:var(--n)}
 @media(max-width:860px){.dg{grid-template-columns:1fr}}
@@ -161,8 +180,42 @@ a:hover .tt{text-decoration:underline;text-decoration-thickness:1px;text-underli
   <div class="sh l"><h2>Mode et montres</h2><a href="#">Toute la rubrique</a></div>
   <div class="dg"><a class="big" href="#"><div class="im"><img src="img/vacheron.jpg" alt="" loading="lazy"></div><span class="ki">Horlogerie</span><h3 class="tt">Vacheron Constantin, l’élégance absolue au concours d’élégance</h3><span class="by">Par la rédaction</span></a>
   <div class="side"><a href="#"><div class="im"><img src="img/hublot.jpg" alt="" loading="lazy"></div><span class="ki">Horlogerie</span><h3 class="tt">Hublot Big Bang Soldier, tout en noir</h3></a><a href="#"><div class="im"><img src="img/moonswatch.jpg" alt="" loading="lazy"></div><span class="ki">Horlogerie</span><h3 class="tt">MoonSwatch Silver Snowflake, la lune en hiver</h3></a></div></div>
+  <div class="d4" id="d4"></div>
   <div class="more"><a class="btn" href="#">Voir toute la mode</a></div>
 </div></section>
+
+<style>
+.inti{padding:90px 0 20px}
+.ig{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:44px;align-items:start}
+.ig .big .im{aspect-ratio:3/2;margin-bottom:18px}
+.ig .big .tt{font-size:clamp(30px,2.8vw,42px);margin-top:10px}
+.ig .big p{margin-top:12px;max-width:560px}
+.ig .ls a{display:grid;grid-template-columns:150px minmax(0,1fr);gap:20px;align-items:center;padding:0 0 26px;margin-bottom:26px;border-bottom:1px solid var(--line)}
+.ig .ls .im{aspect-ratio:4/3}
+.ig .ls .tt{font-size:22px;margin-top:6px}
+.ig .ls p{font-size:14px;margin-top:6px}
+@media(max-width:860px){.ig{grid-template-columns:1fr}.ig .ls a{grid-template-columns:110px minmax(0,1fr)}}
+</style>
+<section class="inti" id="intime"><div class="w"><div class="sh l"><h2>L’intime</h2><a href="#">Psychologie</a></div><div class="ig">
+<a class="big" href="#"><div class="im"><img src="img/seduction.jpg" alt="" loading="lazy"></div><span class="ki">Séduction</span><h3 class="tt">Ce qui fait vraiment chavirer les femmes, et ce n’est pas votre voiture</h3><p>Cinq détails que l’on remarque, et que l’on oublie trop souvent.</p></a>
+<div class="ls"><a href="#"><div class="im"><img src="img/desir.jpg" alt="" loading="lazy"></div><div><span class="ki">Désir</span><h3 class="tt">2026, l’année où les Français ont bâillé au lit</h3><p>Le bilan de toutes les études de l’année.</p></div></a><a href="#"><div class="im"><img src="img/galiano.jpg" alt="Le docteur Marc Galiano" loading="lazy"></div><div><span class="ki">Santé</span><h3 class="tt">« Avant 40 ans c’est la tête, après c’est les artères »</h3><p>Le docteur Marc Galiano explique quand consulter.</p></div></a></div>
+</div></div></section>
+
+<style>
+.ch{padding:70px 0 90px}
+.c2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px}
+.c2 a{display:block;background:var(--sand)}
+.c2 .im{aspect-ratio:16/9}
+.c2 .bx{padding:26px 30px 30px}
+.c2 .tt{font-size:clamp(30px,2.8vw,40px);margin:10px 0 16px}
+.c2 .go{font:500 12px var(--s);letter-spacing:.14em;text-transform:uppercase}
+.c2 a:hover .go{color:var(--r)}
+@media(max-width:760px){.c2{grid-template-columns:1fr}}
+</style>
+<section class="ch"><div class="w"><div class="sh"><h2>Le choix LUI</h2></div><div class="c2">
+<a href="https://grandfunk.fr/categorie-produit/collabs/"><div class="im"><img src="img/teeshirt.jpg" alt="Tee shirt LUI" loading="lazy"></div><div class="bx"><span class="ki">Shopping</span><h3 class="tt">L’allure LUI</h3><span class="go">Voir la sélection</span></div></a>
+<a href="#"><div class="im"><img src="img/livres.jpg" alt="" loading="lazy"></div><div class="bx"><span class="ki">Culture</span><h3 class="tt">L’art de la bibliothèque</h3><span class="go">Voir la sélection</span></div></a>
+</div></div></section>
 
 <style>
 .lt{padding:80px 0 70px}
@@ -228,6 +281,15 @@ a:hover .tt{text-decoration:underline;text-decoration-thickness:1px;text-underli
 <section class="nl" id="lettre"><div class="w"><span class="ki">La lettre LUI</span><h2 class="tt">Promos et invitations premium</h2><p>Chaque dimanche, le meilleur de la semaine dans votre boîte mail.</p><form id="f"><input id="mail" type="email" required placeholder="Votre adresse email" aria-label="Votre adresse email"><button>S’inscrire</button></form><div id="ok" aria-live="polite"></div></div></section>
 
 <style>
+.rc{background:#d9407a;color:#fff}
+.rc .w{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;padding-block:26px}
+.rc b{font:400 clamp(24px,2.4vw,32px) var(--d)}
+.rc span{font-size:15px;display:block;margin-top:4px}
+.rc .btn{border-color:#fff}.rc .btn:hover{background:#fff;color:#d9407a}
+</style>
+<section class="rc"><div class="w"><div><b>LUI Rencontres</b><span>Le réseau social des lecteurs de LUI, ouvert à tous les membres.</span></div><a class="btn" href="#">Rejoindre le réseau</a></div></section>
+
+<style>
 footer{background:var(--n);color:#fff;padding:70px 0 28px}
 .fg{display:grid;grid-template-columns:minmax(0,1.3fr) repeat(3,minmax(0,1fr));gap:40px}
 footer img{height:54px;width:auto;margin-bottom:16px}
@@ -256,9 +318,11 @@ $('nav2').innerHTML=NAV.map(([n])=>`<a href="#">${n}</a>`).join('');
 $('dmn').innerHTML=NAV.map(([n,s])=>s.length?`<details><summary>${n}</summary><a href="#">Tout ${n}</a>${s.map(x=>`<a href="#">${x}</a>`).join('')}</details>`:`<a class="one" href="#">${n}</a>`).join('');
 $('today').textContent=new Date().toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
 const card=(p,k,t,b='Par la rédaction')=>`<a href="#"><div class="im"><img src="img/${p}.jpg" alt="" loading="lazy"></div><span class="ki">${k}</span><h3 class="tt">${t}</h3><span class="by">${b}</span></a>`;
-$('g3').innerHTML=[['fratpack','Culture','Frat Pack, la bande qui a fait rire toute une génération'],['chalamet','Mode','Les montres de Timothée Chalamet, de Cartier à Urban Jürgensen'],['orelsan','Culture','Orelsan à Bercy, le sacre d’un enfant de Caen'],['gta','Tech','GTA VI fait son entrée aux archives de la BnF'],['hugo','Patrimoine','Victor Hugo s’invite sur nos pièces de monnaie'],['whisky','Lifestyle','Whisky : l’Écosse, l’Irlande et le Japon face à face']].map(a=>card(...a)).join('');
+$('g3').innerHTML=[['fratpack','Culture','Frat Pack, la bande qui a fait rire toute une génération'],['chalamet','Mode','Les montres de Timothée Chalamet, de Cartier à Urban Jürgensen'],['orelsan','Culture','Orelsan à Bercy, le sacre d’un enfant de Caen'],['gta','Culture','GTA VI entre à la BnF : Vice City à côté de Proust'],['hugo','Culture','Victor Hugo sur les pièces de 1, 2 et 5 centimes'],['whisky','Lifestyle','Whisky : l’Écosse, l’Irlande et le Japon face à face']].map(a=>card(...a)).join('');
 $('ll').innerHTML=[['warhol','Style','Piaget et Andy Warhol, le camouflage en or'],['istria','Voyage','Hôtel Istria, l’adresse des artistes'],['curio','Gastronomie','Curio, une cuisine en clair obscur']].map(([p,k,t])=>`<a href="#"><div class="im"><img src="img/${p}.jpg" alt="" loading="lazy"></div><div><span class="ki">${k}</span><h3 class="tt">${t}</h3></div></a>`).join('');
 $('e3').innerHTML=[['bowmann','Voyage','Hôtel Bowmann, les fêtes ont le goût de Paris'],['buenosaires','Gastronomie','Paris Buenos Aires, l’Argentine en plein 6e'],['mollard','Gastronomie','Mollard, la Belle Époque face à Saint Lazare']].map(a=>card(...a)).join('');
+$('aq').innerHTML=[['laponie','Théâtre','François Xavier Demaison, le vrai sauveur de Noël avec « Laponie »'],['rdj','Cinéma','« Avengers: Doomsday » : en rappelant Robert Downey Jr., Marvel avoue tout'],['missfrance','Société','Miss France 2027 : Shana Mendes, la modernité éliminée au premier tour'],['philippe','Politique','Édouard Philippe et « Le Pari de la vérité » : un livre peut il faire un candidat ?']].map(([p,k,t])=>`<a href="#"><div class="im"><img src="img/${p}.jpg" alt="" loading="lazy"></div><span class="ki">${k}</span><h3 class="tt">${t}</h3></a>`).join('');
+$('d4').innerHTML=[['hailey','Mode','Hailey Bieber, « Souveraine » en couverture de Vogue France'],['schiffer','Mode','Claudia Schiffer, visage des fêtes 2026 de Chloé'],['blackfriday','Vestiaire','Black Friday homme : quelles pièces choisir ?'],['journe','Horlogerie','Phillips à Genève, la vente qui dépasse 100 millions de dollars']].map(([p,k,t])=>`<a href="#"><div class="im"><img src="img/${p}.jpg" alt="" loading="lazy"></div><span class="ki">${k}</span><h3 class="tt">${t}</h3></a>`).join('');
 const stk=$('stk'),top=document.querySelector('.mn');
 new IntersectionObserver(([e])=>stk.classList.toggle('on',!e.isIntersecting&&innerWidth>900)).observe(top);
 const drw=$('drw'),sr=$('sr');
